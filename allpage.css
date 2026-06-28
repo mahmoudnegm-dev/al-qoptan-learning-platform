@@ -1,0 +1,1049 @@
+:root {
+            --primary-gold:#1a237e; /* الأصفر الذهبي */
+            --dark-bg: #0f0f0f;      /* الأسود الفخم */
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+          /* ده جزء ال nav */
+ /* =============================================
+   1. الخلفية العامة (Particles)
+   ============================================= */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: #0d1117;
+    z-index: -1;
+}
+
+/* =============================================
+   2. الناف بار الأساسي (Navbar)
+   ============================================= */
+.custom-nav {
+    background: rgba(10, 10, 10, 0.7) !important;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 209, 255, 0.2);
+    padding: 15px 0;
+    transition: 0.4s all ease;
+    z-index: 1050;
+}
+
+/* لوجو القبطان مع الحركة */
+.captain-logo-anim {
+    display: inline-block !important;
+    visibility: visible !important;
+    font-family: 'Cairo', sans-serif !important;
+    font-weight: 900 !important;
+    font-size: 28px !important;
+    color: #00d1ff !important;
+    text-decoration: none !important;
+    margin-left: 25px !important;
+    position: relative !important;
+    z-index: 9999 !important;
+    animation: neonPulse 2s infinite alternate ease-in-out;
+}
+
+@keyframes neonPulse {
+    from {
+        text-shadow: 0 0 5px #00d1ff, 0 0 10px #00d1ff;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    to {
+        text-shadow: 0 0 10px #00d1ff, 0 0 20px #00d1ff, 0 0 30px #00d1ff;
+        transform: scale(1.05);
+        filter: brightness(1.2);
+    }
+}
+
+.captain-logo-anim:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 20px #00d1ff, 0 0 40px #00d1ff !important;
+    transition: 0.4s all ease-in-out;
+}
+
+/* روابط الناف بار - ديسكتوب */
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 16px;
+    margin: 0 5px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #00d1ff;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #00d1ff;
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::before { width: 80%; }
+.navbar-nav .nav-link:hover {
+    color: #00d1ff !important;
+    text-shadow: 0 0 8px rgba(0, 209, 255, 0.6);
+}
+
+/* مربع البحث */
+.nav-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 209, 255, 0.3);
+    padding: 5px 15px;
+    border-radius: 25px;
+}
+
+.nav-search input {
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    font-size: 14px;
+    width: 120px;
+    transition: 0.4s;
+}
+
+.nav-search input:focus { width: 180px; }
+.nav-search button { background: transparent; border: none; color: #00d1ff; cursor: pointer; }
+
+/* =============================================
+   3. القائمة الجانبية (Offcanvas)
+   ============================================= */
+.offcanvas {
+    width: 320px !important;
+    background-color: #0a0a0a !important;
+    border-left: 2px solid #00d1ff !important;
+    height: 100vh !important;
+}
+
+.captain-mobile-list li a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 1.1rem !important;
+    display: block !important;
+    padding: 15px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    transition: 0.3s all ease !important;
+    text-align: right !important;
+    margin-bottom: 12px !important;
+}
+
+.captain-mobile-list li a:hover,
+.captain-mobile-list li a:active {
+    color: #00d1ff !important;
+    background: rgba(0, 209, 255, 0.1) !important;
+    border-color: rgba(0, 209, 255, 0.3) !important;
+    padding-right: 25px !important;
+}
+
+.btn-close-white {
+    opacity: 1 !important;
+    border: 1px solid #00d1ff !important;
+    border-radius: 50% !important;
+}
+
+/* =============================================
+   4. نظام الصفوف والـ Grid (موبايل)
+   ============================================= */
+.rows-container {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-radius: 15px !important;
+    padding: 10px !important;
+    border: 1px solid rgba(0, 209, 255, 0.1) !important;
+    overflow: hidden !important;
+}
+
+.row-section h6 {
+    color: #00d1ff !important;
+    font-size: 0.85rem !important;
+    margin: 12px 0 8px 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+}
+
+.grid-links {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+
+.grid-links a {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #fff !important;
+    text-align: center !important;
+    padding: 10px 2px !important;
+    border-radius: 8px !important;
+    font-size: 0.8rem !important;
+    text-decoration: none !important;
+    border: 1px solid rgba(0, 209, 255, 0.1) !important;
+    white-space: nowrap !important;
+    transition: 0.3s;
+}
+
+.grid-links a:active {
+    background: #00d1ff !important;
+    color: #000 !important;
+}
+
+/* =============================================
+   5. الدروب داون (Dropdowns)
+   ============================================= */
+.custom-dropdown {
+    background: rgba(15, 15, 15, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid #00d1ff !important;
+    border-radius: 15px !important;
+    padding: 10px !important;
+    text-align: right;
+    min-width: 220px;
+}
+
+.dropdown-item {
+    color: #fff !important;
+    transition: 0.3s;
+    border-radius: 8px;
+    margin: 2px 0;
+}
+
+.dropdown-item:hover {
+    background: rgba(0, 209, 255, 0.1) !important;
+    color: #00d1ff !important;
+    padding-right: 25px;
+}
+
+.dropdown-header {
+    color: #00d1ff !important;
+    font-weight: bold;
+    padding-bottom: 5px;
+}       
+
+        /* ####################################################### */
+        /* ده جزء اول سيكشن الخاص بالدروس */
+        .lessons-section {
+        background: transparent; /* ليعتمد على خلفية الصفحة الرئيسية */
+        margin-top: 10px;
+    }
+
+    .header-line {
+        width: 80px;
+        height: 4px;
+        background: var(--brand-color);
+        border-radius: 10px;
+        box-shadow: 0 0 10px var(--brand-color);
+    }
+
+    /* الكارد الزجاجي المريح للعين */
+    .lesson-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(0, 242, 255, 0.1);
+        border-radius: 20px;
+        transition: 0.4s ease-in-out;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        backdrop-filter: blur(5px);
+    }
+
+    .lesson-card:hover {
+        background: rgba(0, 242, 255, 0.05);
+        border-color: var(--brand-color);
+        transform: translateY(-8px);
+    }
+
+    .card-img-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .card-img-wrapper img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        transition: 0.6s;
+        filter: grayscale(30%); /* لجعلها مريحة للعين في البداية */
+    }
+
+    .lesson-card:hover .card-img-wrapper img {
+        filter: grayscale(0%);
+        transform: scale(1.1);
+    }
+
+    .unit-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--brand-color);
+        color: #000;
+        padding: 4px 12px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        border-radius: 8px;
+        z-index: 5;
+    }
+
+    .card-content {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .lesson-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #fff;
+    }
+
+    .lesson-desc {
+        font-size: 0.9rem;
+        color: #b0b0b0;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    /* زر الأكشن النظيف */
+    .btn-action {
+        margin-top: auto;
+        padding: 10px;
+        text-align: center;
+        border: 1px solid var(--brand-color);
+        border-radius: 10px;
+        color: var(--brand-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-action:hover {
+        background: var(--brand-color);
+        color: #000;
+        box-shadow: 0 0 15px var(--brand-color);
+    }
+    
+
+        /* خلفية الهيدر المتحركة */
+        .main-header {
+            position: relative;
+            height: 95vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+            overflow: hidden;
+        }
+
+        /* إضافة تأثير جزيئات متحركة في الخلفية */
+      .main-header {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: #050a10; /* خلفية داكنة عشان النيون يبان */
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 800px;
+    z-index: 10;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* حركة النص الرئيسي */
+.main-header h1 {
+    font-size: 3.5rem;
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.highlight-text {
+    color: #00d1ff;
+    text-shadow: 0 0 20px rgba(0, 209, 255, 0.5);
+}
+
+.captain-span {
+    color: #ffd700; /* لون ذهبي للقبطان عشان التميز */
+    font-weight: 900;
+}
+
+.main-header p {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* تنسيق الزرار */
+.btn-captain {
+    display: inline-block;
+    padding: 18px 45px;
+    background: linear-gradient(135deg, #00d1ff, #0077ff);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    transition: 0.4s;
+    box-shadow: 0 10px 20px rgba(0, 209, 255, 0.3);
+}
+
+.btn-captain:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px #00d1ff;
+    color: #fff;
+}
+
+/* بادج السنة الدراسية */
+.badge-grade {
+    background: rgba(0, 209, 255, 0.2);
+    color: #00d1ff;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 20px;
+    border: 1px solid #00d1ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* الماوس اللي تحت للتشويق */
+.scroll-down-hint {
+    margin-top: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+.mouse-icon {
+    width: 25px;
+    height: 40px;
+    border: 2px solid #00d1ff;
+    border-radius: 15px;
+    margin: 10px auto;
+    position: relative;
+}
+
+.mouse-icon::before {
+    content: '';
+    width: 4px;
+    height: 8px;
+    background: #00d1ff;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 6px;
+    border-radius: 2px;
+    animation: scrollMove 2s infinite;
+}
+
+@keyframes scrollMove {
+    0% { top: 6px; opacity: 1; }
+    100% { top: 25px; opacity: 0; }
+}
+
+/* تظبيط الموبايل */
+@media (max-width: 768px) {
+    .main-header h1 { font-size: 2.2rem; }
+    .main-header p { font-size: 1.1rem; }
+    .glass-card { padding: 40px 20px; margin: 0 15px; }
+}
+        /* ############################################################# */
+      
+/* ###################################################################### */
+/* العنوان */
+.main-heading { font-size: 2.8rem; font-weight: 800; color: #fff; }
+.neon-blue { color: #00d1ff; text-shadow: 0 0 10px rgba(0, 209, 255, 0.5); }
+.subtitle-text { color: rgba(255,255,255,0.6); margin-top: 10px; }
+.spinning-star { color: #00d1ff; animation: rotateInfinite 4s linear infinite; display: inline-block; }
+@keyframes rotateInfinite { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+
+/* الوحدات */
+.unit-title-simple { font-weight: 700; border-right: 4px solid; padding-right: 15px; margin-bottom: 25px; }
+.blue-side { color: #00d1ff; border-color: #00d1ff; }
+.gold-side { color: #ffd700; border-color: #ffd700; }
+.green-side { color: #00ff88; border-color: #00ff88; }
+
+/* الصفوف */
+.lesson-row {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    margin-bottom: 10px;
+    transition: 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.lesson-row:hover { background: rgba(255, 255, 255, 0.06); transform: translateX(-5px); }
+
+/* الترقيم */
+.lesson-id { font-size: 1.2rem; color: #00d1ff; font-weight: 800; margin-left: 20px; width: 35px; }
+.lesson-name { flex-grow: 1; color: #fff; font-weight: 500; font-size: 1.15rem; }
+
+/* الأزرار و الـ Hover القوي */
+.btn-custom {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.3s all ease;
+}
+
+/* بنك الأسئلة - عند الوقوف عليه */
+.btn-bank:hover {
+    background: #00d1ff !important;
+    color: #000 !important; /* اللون الأسود لضمان القراءة */
+    border-color: #00d1ff;
+    box-shadow: 0 0 20px rgba(0, 209, 255, 0.5);
+}
+
+/* فيديو الحل - عند الوقوف عليه */
+.btn-vid:hover {
+    background: #ff0055 !important;
+    color: #fff !important;
+    border-color: #ff0055;
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+}
+
+/* نموذج الإجابة - عند الوقوف عليه */
+.btn-pdf:hover {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #fff;
+}
+/* --- التنسيق الأساسي (للكمبيوتر) --- */
+.lesson-row {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    margin-bottom: 12px;
+    transition: 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    flex-wrap: nowrap; /* يمنع النزول لسطر جديد في الشاشات الكبيرة */
+}
+
+.lesson-id { 
+    font-size: 1.2rem; 
+    color: #00d1ff; 
+    font-weight: 800; 
+    margin-left: 20px; 
+    min-width: 35px; 
+}
+
+.lesson-name { 
+    flex-grow: 1; 
+    color: #fff; 
+    font-weight: 600; 
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+.lesson-btns-group {
+    display: flex;
+    gap: 10px;
+}
+
+/* --- تعديل الشاشات الصغيرة (الموبايل والتابلت) --- */
+@media (max-width: 991px) {
+    .lesson-row {
+        flex-direction: column; /* يخلي الرقم والاسم والأزرار تحت بعض */
+        text-align: center;
+        padding: 20px;
+    }
+
+    .lesson-id {
+        margin: 0 0 10px 0; /* مسافة تحت الرقم */
+        width: 100%;
+        font-size: 1.5rem;
+    }
+
+    .lesson-name {
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+        line-height: 1.4;
+    }
+
+    .lesson-btns-group {
+        flex-direction: column; /* يخلي الأزرار تحت بعض عشان متدخلش في بعضها */
+        width: 100%;
+        gap: 8px;
+    }
+
+    .btn-custom {
+        width: 100%; /* الزرار ياخد عرض الشاشة كلها في الموبايل */
+        padding: 12px; /* تكبير حجم الزرار ليسهل الضغط عليه */
+        font-size: 1rem;
+        justify-content: center;
+    }
+}
+
+/* حالة خاصة للشاشات المتوسطة (التابلت بالعرض) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .lesson-btns-group {
+        flex-direction: row; /* يرجع الأزرار جنب بعض لو في مساحة في التابلت */
+        justify-content: center;
+    }
+    .btn-custom {
+        width: auto;
+        flex: 1; /* يخلي الأزرار متساوية العرض */
+    }
+}
+/* --- التعديلات الخاصة بالموبايل --- */
+@media (max-width: 991px) {
+    
+    /* تخلي عنوان الوحدة في النص */
+    .unit-title-simple {
+        text-align: center;
+        border-right: none; /* نشيل الخط الجانبي */
+        border-bottom: 3px solid; /* نخليه خط تحت الكلام أو نشيله خالص */
+        padding-right: 0;
+        padding-bottom: 10px;
+        margin: 0 auto 30px auto; /* سنتر العنوان */
+        display: block;
+        width: fit-content; /* يخلي الخط اللي تحته على قد الكلمة بس */
+    }
+
+    /* تخلي كارت الدرس كله في النص */
+    .lesson-row {
+        flex-direction: column; 
+        text-align: center;
+        padding: 25px 15px;
+        gap: 15px;
+    }
+
+    /* الرقم يبقى في النص */
+    .lesson-id {
+        margin: 0 auto;
+        width: 100%;
+        display: block;
+        font-size: 1.4rem;
+    }
+
+    /* اسم الدرس ياخد مساحته في النص */
+    .lesson-name {
+        width: 100%;
+        margin: 0 0 10px 0;
+        font-size: 1.2rem;
+        line-height: 1.5;
+    }
+
+    /* الأزرار تحت بعضها ومنظمة */
+    .lesson-btns-group {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    /* الزرار ياخد العرض كامل ويكون سهل في اللمس */
+    .btn-custom {
+        width: 100%;
+        margin: 0;
+        padding: 12px;
+        font-size: 1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+@media (max-width: 992px) {
+    .lesson-row { flex-direction: column; text-align: center; }
+    .lesson-id { margin: 0 0 10px 0; width: auto; }
+    .btn-custom { width: 100%; margin-bottom: 5px; }
+}
+/* ####################################################################     */
+/* ده السكشن التالت الخاص بالكورسات المدفوعه */
+
+/* السكشن الرئيسي */
+.premium-courses {
+    background: #05070a; /* أسود ملكي */
+    padding: 100px 0;
+    position: relative;
+}
+
+/* الكارت الفخم */
+.vip-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(0, 0, 0, 0.9));
+    border-radius: 30px;
+    position: relative;
+    padding: 2px; /* مسافة للحدود المضيئة */
+    transition: all 0.5s ease;
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    z-index: 1;
+}
+
+/* تأثير الإضاءة اللي تحت الكارت */
+.vip-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 32px;
+    padding: 2px; 
+    background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.5), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.5;
+    transition: 0.5s;
+}
+
+/* حركة الكارت عند تمرير الماوس */
+.vip-card:hover {
+    transform: translateY(-20px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0, 212, 255, 0.2);
+}
+
+.vip-card:hover::before {
+    opacity: 1;
+    background: linear-gradient(45deg, #00d4ff, #0056b3);
+}
+
+/* الأيقونة الدائرية المتوهجة */
+.vip-icon-wrapper {
+    width: 90px;
+    height: 90px;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -20px auto 25px; /* طالعة لبره الكارت شوية */
+    font-size: 40px;
+    color: #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+    transform: rotate(-10deg);
+}
+
+/* السعر النيون */
+.amount {
+    display: block;
+    font-size: 4rem;
+    font-weight: 900;
+    background: linear-gradient(to bottom, #fff, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+}
+
+/* قائمة المزايا بستايل رايق */
+.vip-features-list {
+    text-align: right;
+    list-style: none;
+    padding: 0;
+    margin: 40px 0;
+}
+
+.vip-features-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.vip-features-list li i {
+    color: #00d4ff;
+    margin-right: 15px;
+    order: 2; /* أيقونة على اليمين */
+}
+
+/* الزرار الـ 3D */
+.btn-vip-action {
+    background: #00d4ff;
+    color: #000 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+    border-radius: 15px;
+    padding: 18px;
+    box-shadow: 0 10px 0px #008eb0;
+    transition: 0.2s;
+    display: block;
+    text-decoration: none;
+}
+
+.btn-vip-action:active {
+    box-shadow: 0 0px 0px #008eb0;
+    transform: translateY(5px);
+}
+/* تنسيق اللينك الأساسي */
+.vip-card a {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 35px;
+    color: #00d4ff !important; /* اللون الأزرق الفاتح */
+    text-decoration: none !important;
+    font-weight: 800;
+    font-size: 1.1rem;
+    border: 2px solid #00d4ff;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2); /* توهج خفيف */
+}
+
+/* الحركة لما الماوس ييجي على اللينك */
+.vip-card a:hover {
+    background: #00d4ff; /* يتملي باللون */
+    color: #05070a !important; /* الخط يقلب أسود عشان يبان */
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.6); /* توهج قوي */
+    transform: scale(1.05); /* يكبر سنه */
+}
+
+/* إضافة لمسة بريق بتتحرك جوه الزرار */
+.vip-card a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: all 0.6s;
+}
+
+.vip-card a:hover::before {
+    left: 100%;
+}
+/* ###################################################################     */
+/* ده الشكشن الخاص بالاوائل اللي هما لوحة الشرف  */
+:root {
+        --captain-blue: #090a0c70;
+        --gold: #ffcf40;
+        --white: #ffffff;
+        --wa-green: #25d366;
+    }
+
+    .captain-honor-board {
+        position: relative;
+        padding: 60px 20px;
+        background: rgba(255, 255, 255, 0.02);
+        overflow: hidden;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        direction: rtl;
+        text-align: center;
+    }
+
+    /* تأثير الخلفية المتحركة */
+    .ocean-bg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(45deg, #0a192f, #112240);
+        z-index: 1;
+        opacity: 0.8;
+    }
+
+    .main-title {
+        position: relative;
+        z-index: 2;
+        color: var(--gold);
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    /* نظام الشبكة (Grid) - التحكم في عدد العناصر */
+    .honor-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        justify-items: center;
+    }
+
+    /* شاشة الكمبيوتر: 3 طلاب */
+    @media (min-width: 1024px) {
+        .honor-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* شاشة التابلت: 2 طلاب */
+    @media (min-width: 600px) and (max-width: 1023px) {
+        .honor-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* الموبايل: طالب واحد */
+    @media (max-width: 599px) {
+        .honor-grid { grid-template-columns: 1fr; }
+    }
+
+    /* تصميم الكارت الفخم */
+    .honor-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px;
+        width: 100%;
+        max-width: 320px;
+        transition: all 0.4s ease;
+        position: relative;
+    }
+
+    .honor-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(255, 207, 64, 0.2);
+        border-color: var(--gold);
+    }
+
+    .rank-tag {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--gold);
+        color: var(--captain-blue);
+        padding: 5px 20px;
+        border-radius: 50px;
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+
+    .img-container img {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        border: 4px solid var(--gold);
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+
+    .honor-card h3 {
+        color: var(--white);
+        margin-bottom: 10px;
+        font-size: 1.4rem;
+    }
+
+    .score {
+        color: #ccd6f6;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    /* زرار الواتساب */
+    .wa-link {
+        display: inline-block;
+        background: var(--wa-green);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .wa-link:hover {
+        background: #128c7e;
+        box-shadow: 0 0 15px var(--wa-green);
+    }
+    /* ################################################################# */
+    .koptan-footer {
+    background: #0b1120;
+    padding: 50px 20px 20px;
+    border-top: 2px solid #00d1ff;
+    box-shadow: 0 -10px 30px rgba(0, 209, 255, 0.1);
+    text-align: center;
+}
+
+.footer-logo {
+    color: #00d1ff;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #00d1ff;
+}
+
+.footer-text {
+    color: #fff;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.contact-item {
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.4s;
+    border: 1px solid transparent;
+}
+
+/* ألوان النيون للأزرار */
+.whatsapp { color: #25d366; border-color: #25d366; }
+.whatsapp:hover { background: #25d366; color: #fff; box-shadow: 0 0 20px #25d366; }
+
+.facebook { color: #1877f2; border-color: #1877f2; }
+.facebook:hover { background: #1877f2; color: #fff; box-shadow: 0 0 20px #1877f2; }
+
+.phone { color: #00d1ff; border-color: #00d1ff; }
+.phone:hover { background: #00d1ff; color: #fff; box-shadow: 0 0 20px #00d1ff; }
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    font-size: 0.9rem;
+    color: #fff;
+    opacity: 0.6;
+}
+
+.footer-bottom span { color: #00d1ff; }

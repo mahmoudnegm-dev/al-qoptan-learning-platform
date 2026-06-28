@@ -1,0 +1,126 @@
+/* 1. الإعدادات والمتغيرات الأساسية */
+:root {
+    --gold: #e0b354;
+    --gold-hover: #f3c669;
+    --dark-bg: #0d0d0d;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* 2. حاوية الخلفية المتحركة (Particles) */
+#particles-js {
+    position: fixed;
+    inset: 0;
+    background-color: var(--dark-bg);
+    z-index: -1;
+}
+
+/* 3. الكارت الأساسي (Glassmorphism) */
+.login-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border) !important;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* 4. تنسيق حقول الإدخال والـ Select */
+.bg-glass {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    transition: all 0.3s ease !important;
+}
+
+.bg-glass:focus {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 10px rgba(224, 179, 84, 0.2) !important;
+    outline: none;
+}
+
+/* تبييض الـ Placeholder */
+input::placeholder {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 0.9rem;
+}
+
+/* 5. تعديل القائمة المنسدلة (الطلب الأخير) */
+.form-select option { 
+    background-color: #1a1a1a !important; /* خلفية داكنة تناسب التصميم */
+    color: #ffffff !important;           /* نص أبيض واضح */
+    padding: 12px;
+}
+
+/* 6. الأزرار */
+.btn-main { 
+    background-color: var(--gold); 
+    color: #000; 
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+.btn-main:hover { 
+    background-color: #fff; 
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(224, 179, 84, 0.2);
+}
+
+.btn-sub { 
+    background-color: rgba(255, 255, 255, 0.1); 
+    border-radius: 10px;
+    transition: all 0.3s ease; 
+}
+
+/* 7. حركة الصورة واللوجو */
+.hero-img {
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+    animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.logo-img { 
+    width: 60px; 
+    filter: drop-shadow(0 0 15px rgba(224, 179, 84, 0.2)); 
+}
+
+/* 8. سطر التسجيل (Sign Up) والمسافات */
+.signup-link {
+    font-size: 0.95rem;
+}
+
+.signup-link a {
+    margin-inline-start: 12px; /* مسافة واضحة بين النص والرابط */
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.signup-link a:hover {
+    color: #fff;
+    border-bottom-color: var(--gold);
+}
+
+/* 9. تعديلات الموبايل */
+@media (max-width: 768px) {
+    .login-card {
+        margin: 15px;
+        border-radius: 20px !important;
+    }
+    .header-section h2 {
+        font-size: 1.8rem;
+    }
+}
