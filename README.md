@@ -3,6 +3,14 @@
 
 👉 **[View Live Demo](https://mahmoudmohammed24117-lab.github.io/al-qoptan-learning-platform/)**
 
+
+## 📸 Preview
+
+<p align="center">
+  <img src="home.png" alt="Project Preview" width="900">
+</p>
+
+
 A modern and responsive **Learning Management Platform (LMS)** developed using **HTML5, CSS3, JavaScript, and Node.js**. The platform is designed to provide students with an organized educational experience through multiple educational pages, interactive content, and a clean user interface.
 
 ## ✨ Features
