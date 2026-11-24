@@ -1,7 +1,7 @@
 # 🎓 Al Qoptan Learning Platform
 ## 🌐 Live Demo
 
-👉 **[View Live Demo](https://mahmoudmohammed24117-lab.github.io/al-qoptan-learning-platform/)**
+👉 **[View Live Demo](https://mahmoudnegm-dev.github.io/al-qoptan-learning-platform/)**
 
 
 ## 📸 Preview
