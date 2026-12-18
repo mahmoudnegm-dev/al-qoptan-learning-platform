@@ -1,118 +1,130 @@
-# 🎓 Al Qoptan Learning Platform
-## 🌐 Live Demo
+# ⚓ منصة القبطان — Captain Learning Academy
 
-👉 **[View Live Demo](https://mahmoudnegm-dev.github.io/al-qoptan-learning-platform/)**
+المنصة التعليمية الرسمية للأستاذ **محمد كمال العطار** (القبطان) — خبير الدراسات الاجتماعية، كفر الزيات / أبو الغر، الغربية.
 
+منصة كاملة لمدرس: صفحة عامة للطلاب + حساب لكل طالب + لوحة تحكم يدير منها المستر المحتوى من غير ما يكتب كود.
 
-## 📸 Preview
-
-<p align="center">
-  <img src="home.png" alt="Project Preview" width="900">
-</p>
-
-
-A modern and responsive **Learning Management Platform (LMS)** developed using **HTML5, CSS3, JavaScript, and Node.js**. The platform is designed to provide students with an organized educational experience through multiple educational pages, interactive content, and a clean user interface.
-
-## ✨ Features
-
-* 📚 Multi-Page Educational Platform
-* 👨‍🎓 Student Learning Interface
-* 🏫 Primary & Preparatory & Secondary Sections
-* 🔐 Sign Up System
-* 📱 Fully Responsive Design
-* 🎨 Modern User Interface
-* ⚡ Interactive JavaScript Features
-* 🖥️ Node.js Server Integration
-
-## 🛠 Technologies Used
-
-* HTML5
-* CSS3
-* JavaScript (ES6)
-* Node.js
-
-## 📂 Project Structure
-
-```text
-al-qoptan-learning-platform/
-│
-├── index.html
-├── home.html
-├── home.css
-├── index.css
-├── allpage.css
-├── sigup.html
-├── sigin.css
-├── home.js
-├── server.js
-├── onepreportry.html
-├── twopreportry.html
-├── threepreportry.html
-├── oneScondary.html
-├── twosconday.html
-├── threescondary.html
-├── fourprimary.html
-├── fiveprimary.html
-├── sixprimary.html
-├── logo.png
-├── image.png
-├── mohamed.png
-└── WhatsApp Image 2026-01-24 at 12.17.30 PM.jpeg
-```
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/mahmoudmohammed24117-lab/al-qoptan-learning-platform.git
-```
-
-### 2. Open the project folder
-
-### 3. Install dependencies (if required)
-
-```bash
-npm install
-```
-
-### 4. Start the server
-
-```bash
-node server.js
-```
-
-### 5. Open the project in your browser
-
-## 📸 Preview
-
-Add screenshots of the platform here.
-
-## 🎯 Future Improvements
-
-* Add a database (MongoDB).
-* User authentication and login.
-* Student dashboard.
-* Teacher dashboard.
-* Online quizzes.
-* Progress tracking.
-* Certificates.
-* Admin Panel.
-* Responsive improvements.
-* Performance optimization.
-
-## 👨‍💻 Developer
-
-**Mahmoud Mohamed Nagm**
-
-Front-End Developer
-
-## 📧 Contact
-
-**Email:** [mahmoud.mohammed.24117@gmail.com](mailto:mahmoud.mohammed.24117@gmail.com)
-
-**GitHub:** https://github.com/mahmoudmohammed24117-lab
+> **ملاحظة عن النسخة القديمة:** الموقع القديم (HTML/CSS/JS) محفوظ كما هو في مجلد [`docs/`](docs/) ومازال متاحاً على GitHub Pages.
 
 ---
 
-⭐ If you like this project, don't forget to give it a star!
+## المحتوى
+
+كل المحتوى الظاهر على المنصة هو محتوى المنصة الأصلي زي ما هو:
+
+- **9 صفوف دراسية** (ابتدائي 4–6، إعدادي 1–3، ثانوي 1–3).
+- **3 وحدات** لكل صف (رموز بلدي / أرضنا ومواردها / الموارد والخدمات في بلدنا) و**9 دروس** في كل صف.
+- **5 فيديوهات يوتيوب** حقيقية من قناة المستر.
+- **باكدجين**: كورس الترم الأول الشامل (300 ج.م) وبااقة الامتحانات النهائية (75 ج.م).
+- **لوحة شرف** بـ3 طلبة، وأرقام المنصة (3000 طالب / 1200 ساعة / 98%).
+- بيانات التواصل: واتساب، تليفون، فيسبوك، يوتيوب، وخريطة المقر.
+
+الحاجات اللي كانت **فاضية** في الأصل (لينك فيديو الشرح، بنك الأسئلة، نموذج الإجابة لكل درس، ومواعيد المجموعات) لسه فاضية عن قصد — المستر بيملاها من لوحة التحكم، ومفيش أي محتوى أو أرقام مخترعة.
+
+---
+
+## التقنيات
+
+| الطبقة | التقنية |
+| --- | --- |
+| Backend | PHP 8.3+ / **Laravel 13** |
+| Frontend | Blade + CSS مكتوب يدوي (من غير أي framework) + JS صغير |
+| Database | MySQL في الإنتاج / SQLite للتطوير والتست |
+| Auth | جلسات Laravel + هاش `bcrypt` (مفيش أي بيانات دخول في المتصفح) |
+| Tests | PHPUnit — 40 تست و151 assertion |
+
+التصميم موبايل أولاً، RTL بالكامل، من غير أي build step (مفيش npm ولا Vite في الإنتاج).
+
+---
+
+## التشغيل محلياً
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+
+# SQLite (أسهل طريقة)
+touch database/database.sqlite
+# وفي .env: DB_CONNECTION=sqlite
+
+php artisan migrate --seed
+php artisan captain:admin-password "باسورد-قوي"
+php artisan serve
+```
+
+افتح `http://127.0.0.1:8000`.
+
+### التستات
+
+```bash
+php artisan test
+```
+
+---
+
+## لوحة التحكم
+
+بعد `migrate --seed` فيه حساب واحد للمستر (role = admin) مسجّل برقم الموبايل الموجود على الموقع. الباسورد بيحدده أمر:
+
+```bash
+php artisan captain:admin-password "الباسورد-الجديد"
+```
+
+من `/admin` المستر يقدر يعمل كل حاجة من غير كود:
+
+- **الصفوف والوحدات** — تعديل بيانات الصف، إضافة/تعديل/حذف وحدات.
+- **الدروس** — لكل درس: العنوان، الوصف، الصورة، ولينك فيديو الشرح وبنك الأسئلة ونموذج الإجابة.
+- **الفيديوهات** — إضافة فيديو يوتيوب بالـ ID بتاعه.
+- **الباكدجات** — الاسم، السعر، المميزات، لينك الاشتراك.
+- **المواعيد** — مواعيد المجموعات (فاضية لحد ما المستر يملاها).
+- **لوحة الشرف** — الطلبة والدرجات.
+- **آراء الطلبة** — نشر/إخفاء/حذف الانطباعات اللي الطلبة بيكتبوها.
+- **طلبات الحجز** — متابعة حالة كل طلب (جديد / تم التواصل / تم) مع لينك واتساب مباشر.
+- **إعدادات الموقع** — كل نص ورقم ولينك على الموقع.
+
+---
+
+## حسابات الطلبة
+
+الطالب بيسجل بالاسم + رقم موبايل مصري (11 رقم يبدأ بـ 01) + صفّه + باسورد. بعد كده بيدخل على `/dashboard` ويشوف دروس صفه، ويعلّم الدروس اللي خلصها، فيتحدث نسبة تقدمه. الباسوردات متخزنة مشفّرة.
+
+---
+
+## هيكل المشروع
+
+```
+app/
+  Http/Controllers/
+    Site/        الصفحات العامة (الرئيسية، الفيديوهات، صفحة الصف، الحجز، الآراء)
+    Auth/        تسجيل ودخول وخروج
+    Student/     لوحة الطالب والتقدم
+    Admin/       لوحة التحكم (فيه ResourceController مشترك لأقسام المحتوى)
+  Models/        Grade, Unit, Lesson, Video, Package, HonorStudent, ...
+database/
+  migrations/    سكيما كاملة
+  seeders/       محتوى المنصة الحقيقي
+resources/views/
+  layouts/       قوالب الموقع ولوحة التحكم
+  site/ auth/ student/ admin/
+public/
+  css/app.css    نظام التصميم كامل
+  js/app.js      سكربت صغير (منيو الموبايل، تشغيل الفيديو عند الضغط، العدادات)
+  img/           صور المستر والشعار وأغلفة الدروس والفيديوهات
+docs/            الموقع القديم كما هو
+```
+
+---
+
+## النشر
+
+`.env.production.example` فيه كل المتغيرات المطلوبة. على أي استضافة PHP:
+
+```bash
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan captain:admin-password "الباسورد"
+php artisan config:cache && php artisan route:cache && php artisan view:cache
+```
+
+المشروع شغال على استضافة PHP مجانية (alwaysdata) مع MySQL، والـ document root متوجه على `public/`.
