@@ -1,19 +1,21 @@
 @extends('layouts.admin')
-@section('title', 'الصفوف والوحدات')
+@section('title', 'الصفوف')
+@section('heading', 'الصفوف والوحدات')
 
 @section('content')
-    <div class="admin-top"><h1>الصفوف والوحدات</h1></div>
-
     @foreach ($grades as $grade)
         <div class="panel">
-            <div class="flex between items-center wrap gap-2">
-                <div>
-                    <h2 class="mb-0">{{ $grade->name }}</h2>
-                    <span class="muted" style="font-size:.8rem">{{ $grade->stage->name }} · {{ $grade->units->count() }} وحدات · {{ $grade->units->sum(fn ($u) => $u->lessons->count()) }} دروس</span>
+            <div class="panel__head">
+                <div class="flex items-center gap-3">
+                    <img src="{{ $grade->coverUrl() }}" alt="" width="44" height="44" style="border-radius:10px;object-fit:cover">
+                    <div>
+                        <h2>{{ $grade->name }}</h2>
+                        <span class="tiny muted">{{ $grade->stage?->name }} · {{ $grade->units->count() }} وحدات · {{ $grade->units->flatMap->lessons->count() }} درس</span>
+                    </div>
                 </div>
                 <div class="flex gap-2">
-                    <a class="btn btn--ghost btn--sm" href="{{ route('grade.show', $grade->slug) }}" target="_blank" rel="noopener">معاينة</a>
-                    <a class="btn btn--primary btn--sm" href="{{ route('admin.grades.edit', $grade) }}">تعديل</a>
+                    <a class="btn btn--ghost btn--sm" href="{{ route('grade.show', $grade) }}" target="_blank">عرض</a>
+                    <a class="btn btn--primary btn--sm" href="{{ route('admin.grades.edit', $grade) }}"><x-icon name="edit" /> تعديل</a>
                 </div>
             </div>
         </div>

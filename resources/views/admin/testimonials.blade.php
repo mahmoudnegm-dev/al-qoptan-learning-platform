@@ -1,64 +1,61 @@
 @extends('layouts.admin')
 @section('title', 'آراء الطلبة')
+@section('heading', 'آراء الطلبة')
 
 @section('content')
-    <div class="admin-top">
-        <h1>آراء الطلبة</h1>
-        <span class="muted" style="font-size:.82rem">{{ $pending->count() }} مستني · {{ $approved->count() }} منشور</span>
-    </div>
+    <div class="grid grid--2" style="align-items:start">
+        <div class="panel">
+            <div class="panel__head"><h2>قيد المراجعة ({{ $pending->count() }})</h2></div>
+            <div class="panel__body" style="display:grid;gap:10px">
+                @forelse ($pending as $testimonial)
+                    <div style="padding:12px;border:1px solid var(--line);border-radius:12px">
+                        <div class="flex between items-center mb-2">
+                            <strong class="small">{{ $testimonial->name }}</strong>
+                            <span class="chip">{{ $testimonial->grade_label }}</span>
+                        </div>
+                        <p class="small" style="margin:0">{{ $testimonial->body }}</p>
+                        <div class="flex gap-2 mt-3">
+                            <form method="POST" action="{{ route('admin.testimonials.toggle', $testimonial) }}">
+                                @csrf @method('PUT')
+                                <button class="btn btn--primary btn--sm" type="submit"><x-icon name="check" /> انشر</button>
+                            </form>
+                            <form method="POST" action="{{ route('admin.testimonials.destroy', $testimonial) }}" data-confirm="هتحذف الرأي؟">
+                                @csrf @method('DELETE')
+                                <button class="btn btn--danger btn--sm" type="submit"><x-icon name="trash" /> حذف</button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <div class="empty" style="padding:24px">مفيش آراء قيد المراجعة.</div>
+                @endforelse
+            </div>
+        </div>
 
-    <div class="panel">
-        <h2>مستنية المراجعة</h2>
-        @if ($pending->isEmpty())
-            <div class="empty"><strong>مفيش حاجة مستنية</strong>كل الآراء اتراجعت.</div>
-        @else
-            @foreach ($pending as $item)
-                <div class="slot" style="align-items:flex-start;margin-bottom:10px">
-                    <div style="flex:1 1 100%">
-                        <span class="slot__title">{{ $item->name }}</span>
-                        <span class="slot__chip">{{ $item->grade_label }}</span>
-                        <p style="margin:8px 0 0;font-size:.88rem">{{ $item->body }}</p>
-                        <span class="muted" style="font-size:.75rem">{{ $item->created_at->format('Y-m-d H:i') }}</span>
+        <div class="panel">
+            <div class="panel__head"><h2>منشورة ({{ $approved->count() }})</h2></div>
+            <div class="panel__body" style="display:grid;gap:10px">
+                @forelse ($approved as $testimonial)
+                    <div style="padding:12px;border:1px solid var(--line);border-radius:12px">
+                        <div class="flex between items-center mb-2">
+                            <strong class="small">{{ $testimonial->name }}</strong>
+                            <span class="chip chip--green">منشور</span>
+                        </div>
+                        <p class="small" style="margin:0">{{ $testimonial->body }}</p>
+                        <div class="flex gap-2 mt-3">
+                            <form method="POST" action="{{ route('admin.testimonials.toggle', $testimonial) }}">
+                                @csrf @method('PUT')
+                                <button class="btn btn--ghost btn--sm" type="submit">إخفاء</button>
+                            </form>
+                            <form method="POST" action="{{ route('admin.testimonials.destroy', $testimonial) }}" data-confirm="هتحذف الرأي؟">
+                                @csrf @method('DELETE')
+                                <button class="btn btn--danger btn--sm" type="submit"><x-icon name="trash" /></button>
+                            </form>
+                        </div>
                     </div>
-                    <div class="flex gap-2">
-                        <form class="inline-form" method="POST" action="{{ route('admin.testimonials.toggle', $item) }}">
-                            @csrf @method('PUT')
-                            <button class="btn btn--primary btn--sm" type="submit">انشر</button>
-                        </form>
-                        <form class="inline-form" method="POST" action="{{ route('admin.testimonials.destroy', $item) }}" data-confirm="حذف الانطباع؟">
-                            @csrf @method('DELETE')
-                            <button class="btn btn--danger btn--sm" type="submit">حذف</button>
-                        </form>
-                    </div>
-                </div>
-            @endforeach
-        @endif
-    </div>
-
-    <div class="panel">
-        <h2>المنشور على الموقع</h2>
-        @if ($approved->isEmpty())
-            <div class="empty"><strong>مفيش آراء منشورة</strong></div>
-        @else
-            @foreach ($approved as $item)
-                <div class="slot" style="align-items:flex-start;margin-bottom:10px">
-                    <div style="flex:1 1 100%">
-                        <span class="slot__title">{{ $item->name }}</span>
-                        <span class="slot__chip">{{ $item->grade_label }}</span>
-                        <p style="margin:8px 0 0;font-size:.88rem">{{ $item->body }}</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <form class="inline-form" method="POST" action="{{ route('admin.testimonials.toggle', $item) }}">
-                            @csrf @method('PUT')
-                            <button class="btn btn--ghost btn--sm" type="submit">اخفيه</button>
-                        </form>
-                        <form class="inline-form" method="POST" action="{{ route('admin.testimonials.destroy', $item) }}" data-confirm="حذف الانطباع؟">
-                            @csrf @method('DELETE')
-                            <button class="btn btn--danger btn--sm" type="submit">حذف</button>
-                        </form>
-                    </div>
-                </div>
-            @endforeach
-        @endif
+                @empty
+                    <div class="empty" style="padding:24px">مفيش آراء منشورة.</div>
+                @endforelse
+            </div>
+        </div>
     </div>
 @endsection

@@ -116,9 +116,10 @@ class AdminPanelTest extends TestCase
         $this->assertSame('https://www.youtube.com/watch?v=dnzr35bAfjc', $lesson->video_url);
         $this->assertSame('https://example.com/bank', $lesson->bank_url);
 
-        // The public grade page now shows the working link instead of a dead button.
-        $this->get('/grades/'.$lesson->unit->grade->slug)
-            ->assertSee('https://www.youtube.com/watch?v=dnzr35bAfjc', false);
+        // The lesson page now embeds the real video instead of linking out to a dead button.
+        $this->get('/lessons/'.$lesson->id)
+            ->assertSee('id="yt-player"', false)
+            ->assertSee('data-youtube="dnzr35bAfjc"', false);
     }
 
     public function test_a_lesson_rejects_a_broken_url(): void

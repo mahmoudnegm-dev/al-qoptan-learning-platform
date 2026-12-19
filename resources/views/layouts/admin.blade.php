@@ -3,86 +3,116 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#050b18">
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#04070e">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'لوحة التحكم') — {{ $siteSettings['brand_full'] ?? 'منصة القبطان' }}</title>
     <link rel="icon" href="{{ asset('img/logo.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
 <body>
-<div class="admin-shell">
-    <aside class="admin-side">
-        <a class="admin-side__brand" href="{{ route('admin.dashboard') }}">
-            <img src="{{ asset('img/logo.webp') }}" alt="" width="34" height="34">
-            <span class="brand__text">
-                <span class="brand__name">{{ $siteSettings['brand'] ?? 'القبطان' }}</span>
-                <span class="brand__sub">لوحة التحكم</span>
-            </span>
-        </a>
+@php
+    $groups = [
+        'المحتوى' => [
+            ['route' => 'admin.dashboard', 'label' => 'نظرة عامة', 'icon' => 'dashboard', 'match' => 'admin.dashboard'],
+            ['route' => 'admin.grades.index', 'label' => 'الصفوف والوحدات', 'icon' => 'layers', 'match' => 'admin.grades.*'],
+            ['route' => 'admin.subjects.index', 'label' => 'المواد', 'icon' => 'book', 'match' => 'admin.subjects.*'],
+            ['route' => 'admin.lessons.index', 'label' => 'الدروس والموارد', 'icon' => 'list-check', 'match' => 'admin.lessons.*'],
+            ['route' => 'admin.videos.index', 'label' => 'الفيديوهات', 'icon' => 'video', 'match' => 'admin.videos.*'],
+        ],
+        'الطلاب' => [
+            ['route' => 'admin.students.index', 'label' => 'الطلاب', 'icon' => 'users', 'match' => 'admin.students.*'],
+            ['route' => 'admin.enrollments.index', 'label' => 'الاشتراكات', 'icon' => 'card', 'match' => 'admin.enrollments.*', 'count' => \App\Models\Enrollment::where('status', 'pending')->count()],
+            ['route' => 'admin.submissions.index', 'label' => 'النتائج', 'icon' => 'chart', 'match' => 'admin.results.*'],
+            ['route' => 'admin.reset-requests.index', 'label' => 'استعادة الباسورد', 'icon' => 'key', 'match' => 'admin.reset-requests.*', 'count' => \App\Models\PasswordResetRequest::where('status', 'pending')->count()],
+        ],
+        'التعليم' => [
+            ['route' => 'admin.assignments.index', 'label' => 'الواجبات', 'icon' => 'clipboard', 'match' => 'admin.assignments.*'],
+            ['route' => 'admin.submissions.index', 'label' => 'التسليمات', 'icon' => 'upload', 'match' => 'admin.submissions.*'],
+            ['route' => 'admin.quizzes.index', 'label' => 'الاختبارات', 'icon' => 'target', 'match' => 'admin.quizzes.*'],
+            ['route' => 'admin.announcements.index', 'label' => 'الإعلانات', 'icon' => 'bell', 'match' => 'admin.announcements.*'],
+        ],
+        'التفاعل' => [
+            ['route' => 'admin.reviews.index', 'label' => 'تقييمات المواد', 'icon' => 'star', 'match' => 'admin.reviews.*', 'count' => \App\Models\Review::where('is_approved', false)->count()],
+            ['route' => 'admin.testimonials.index', 'label' => 'آراء الطلبة', 'icon' => 'chat', 'match' => 'admin.testimonials.*', 'count' => \App\Models\Testimonial::where('is_approved', false)->count()],
+            ['route' => 'admin.bookings.index', 'label' => 'طلبات الحجز', 'icon' => 'calendar', 'match' => 'admin.bookings.*', 'count' => \App\Models\Booking::where('status', 'new')->count()],
+        ],
+        'الموقع' => [
+            ['route' => 'admin.packages.index', 'label' => 'الباقات', 'icon' => 'money', 'match' => 'admin.packages.*'],
+            ['route' => 'admin.schedule.index', 'label' => 'المواعيد', 'icon' => 'clock', 'match' => 'admin.schedule.*'],
+            ['route' => 'admin.honor.index', 'label' => 'لوحة الشرف', 'icon' => 'trophy', 'match' => 'admin.honor.*'],
+            ['route' => 'admin.settings.edit', 'label' => 'إعدادات الموقع', 'icon' => 'settings', 'match' => 'admin.settings.*'],
+        ],
+    ];
+@endphp
 
-        <a class="admin-link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}" href="{{ route('admin.dashboard') }}">
-            <x-icon name="dashboard" /> نظرة عامة
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.grades.*') ? 'is-active' : '' }}" href="{{ route('admin.grades.index') }}">
-            <x-icon name="layers" /> الصفوف والوحدات
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.lessons.*') ? 'is-active' : '' }}" href="{{ route('admin.lessons.index') }}">
-            <x-icon name="book" /> الدروس
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.videos.*') ? 'is-active' : '' }}" href="{{ route('admin.videos.index') }}">
-            <x-icon name="video" /> الفيديوهات
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.packages.*') ? 'is-active' : '' }}" href="{{ route('admin.packages.index') }}">
-            <x-icon name="money" /> الباكدجات
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.schedule.*') ? 'is-active' : '' }}" href="{{ route('admin.schedule.index') }}">
-            <x-icon name="calendar" /> المواعيد
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.honor.*') ? 'is-active' : '' }}" href="{{ route('admin.honor.index') }}">
-            <x-icon name="trophy" /> لوحة الشرف
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.testimonials.*') ? 'is-active' : '' }}" href="{{ route('admin.testimonials.index') }}">
-            <x-icon name="chat" /> آراء الطلبة
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.bookings.*') ? 'is-active' : '' }}" href="{{ route('admin.bookings.index') }}">
-            <x-icon name="user" /> طلبات الحجز
-        </a>
-        <a class="admin-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}" href="{{ route('admin.settings.edit') }}">
-            <x-icon name="settings" /> إعدادات الموقع
-        </a>
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side">
+    <a class="side__brand brand" href="{{ route('admin.dashboard') }}">
+        <img class="brand__logo" src="{{ asset('img/logo.webp') }}" alt="" width="36" height="36">
+        <span class="brand__text">
+            <span class="brand__name">{{ $siteSettings['brand'] ?? 'القبطان' }}</span>
+            <span class="brand__sub">لوحة المستر</span>
+        </span>
+    </a>
 
-        <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line)">
-            <a class="admin-link" href="{{ route('home') }}" target="_blank" rel="noopener"><x-icon name="eye" /> عرض الموقع</a>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button class="admin-link" type="submit" style="background:none;border:0;width:100%;cursor:pointer;text-align:start;font-family:inherit">
-                    <x-icon name="logout" /> خروج
-                </button>
-            </form>
+    @foreach ($groups as $label => $links)
+        <div class="side__label">{{ $label }}</div>
+        @foreach ($links as $link)
+            <a class="side__link {{ request()->routeIs($link['match']) ? 'is-active' : '' }}" href="{{ route($link['route']) }}">
+                <x-icon :name="$link['icon']" />
+                <span>{{ $link['label'] }}</span>
+                @if (!empty($link['count']))
+                    <span class="side__count">{{ $link['count'] }}</span>
+                @endif
+            </a>
+        @endforeach
+    @endforeach
+
+    <div class="side__foot">
+        <a class="side__link" href="{{ route('home') }}" target="_blank"><x-icon name="globe" /><span>فتح الموقع</span></a>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="side__link" type="submit" style="width:100%"><x-icon name="logout" /><span>تسجيل الخروج</span></button>
+        </form>
+    </div>
+</aside>
+
+<div class="main">
+    <div class="topbar">
+        <button class="icon-btn side-toggle" type="button" data-side-toggle aria-label="القائمة"><x-icon name="menu" /></button>
+        <div>
+            <p class="topbar__crumb">لوحة المستر</p>
+            <h1 class="topbar__title">@yield('heading', 'نظرة عامة')</h1>
         </div>
-    </aside>
+        <div class="topbar__actions">
+            <a class="icon-btn" href="{{ route('home') }}" target="_blank" aria-label="الموقع"><x-icon name="globe" /></a>
+            <span class="avatar" aria-hidden="true">{{ auth()->user()->initials() }}</span>
+        </div>
+    </div>
 
-    <main class="admin-main">
+    <div class="page">
         @if (session('status'))
-            <div class="alert alert--ok">{{ session('status') }}</div>
+            <div class="toast-wrap">
+                <div class="toast"><x-icon name="check-circle" /><span>{{ session('status') }}</span></div>
+            </div>
         @endif
         @if ($errors->any())
             <div class="alert alert--err">
-                <strong>فيه حاجات محتاجة تصحيح:</strong>
-                <ul style="margin:6px 0 0;padding-inline-start:18px">
+                <x-icon name="alert" />
+                <div>
                     @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
+                        <div>{{ $error }}</div>
                     @endforeach
-                </ul>
+                </div>
             </div>
         @endif
-
         @yield('content')
-    </main>
+    </div>
 </div>
+
 <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
 @stack('scripts')
 </body>

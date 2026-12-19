@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
         $this->settings();
         $grades = $this->grades();
         $this->lessons($grades);
+        $this->subjects($grades);
         $this->videos();
         $this->packages();
         $this->honor();
@@ -98,6 +99,12 @@ class DatabaseSeeder extends Seeder
             ['3-sec', 'الصف الثالث الثانوي', 'secondary', 'المرحلة الثانوية - الترم الأول', 9],
         ];
 
+        $covers = [
+            'img/lessons/01-location.jpg', 'img/lessons/02-sources.jpg', 'img/lessons/03-egypt-world.jpg',
+            'img/lessons/04-governorates.jpg', 'img/lessons/05-flag.jpg', 'img/lessons/06-national-days.jpg',
+            'img/lessons/07-our-land.jpg', 'img/lessons/08-climate.jpg', 'img/lessons/09-environments.jpg',
+        ];
+
         $out = [];
         foreach ($grades as [$slug, $name, $stage, $badge, $position]) {
             $out[$slug] = Grade::updateOrCreate(['slug' => $slug], [
@@ -106,12 +113,44 @@ class DatabaseSeeder extends Seeder
                 'badge' => $badge,
                 'tagline' => 'ستكشف عالم الدراسات الاجتماعية بمتعة وتشويق مع القبطان! بأحدث طرق التعلم التفاعلية والخرائط الذكية.',
                 'intro' => 'استكشف منهج الدراسات الاجتماعية لل'.$name.' 2026',
-                'image' => 'img/lessons/01-location.jpg',
+                'image' => $covers[($position - 1) % count($covers)],
                 'position' => $position,
             ]);
         }
 
         return $out;
+    }
+
+    /**
+     * One subject per grade, built from the platform's real curriculum:
+     * the three original units of that grade belong to it. The teacher can
+     * add more subjects (تاريخ / جغرافيا) from the dashboard.
+     *
+     * @param  array<string, Grade>  $grades
+     */
+    private function subjects(array $grades): void
+    {
+        $colors = ['cyan', 'gold', 'green'];
+        $i = 0;
+
+        foreach ($grades as $slug => $grade) {
+            $subject = \App\Models\Subject::updateOrCreate(
+                ['slug' => 'social-'.$slug],
+                [
+                    'grade_id' => $grade->id,
+                    'name' => 'الدراسات الاجتماعية',
+                    'description' => 'منهج الدراسات الاجتماعية ل'.$grade->name.' — شرح وافي، وحدات مرتبة، ودروس بالفيديو والموارد.',
+                    'icon' => 'globe',
+                    'color' => $colors[$i % 3],
+                    'position' => 1,
+                ]
+            );
+
+            \App\Models\Unit::where('grade_id', $grade->id)->whereNull('subject_id')
+                ->update(['subject_id' => $subject->id]);
+
+            $i++;
+        }
     }
 
     /** @param array<string, Grade> $grades */
@@ -188,6 +227,10 @@ class DatabaseSeeder extends Seeder
             'price' => 300,
             'currency' => 'ج.م',
             'badge' => 'الأكثر طلباً',
+            'description' => 'الدخول الكامل لكل دروس ووحدات الترم الأول لصفك، مع بنك الأسئلة والملخصات والمتابعة.',
+            'duration_label' => 'الترم الأول كامل',
+            'access_days' => 150,
+            'is_active' => true,
             'features' => "شرح المنهج الجديد كاملاً\nبنك أسئلة (أكثر من 1000 سؤال)\nملخصات PDF حصرية لكل درس\nمتابعة دورية عبر الواتساب",
             'cta_url' => 'https://wa.me/201029674176',
             'is_popular' => true,
@@ -198,6 +241,10 @@ class DatabaseSeeder extends Seeder
             'price' => 75,
             'currency' => 'ج.م',
             'badge' => null,
+            'description' => 'مراجعة مركزة على امتحانات المحافظات وتوقعات الخريطة، تفتح قبل الامتحانات وتفضل معاك لآخر السنة.',
+            'duration_label' => 'حتى الامتحان النهائي',
+            'access_days' => 120,
+            'is_active' => true,
             'features' => "حل امتحانات الـ 27 محافظة\nمراجعات ليلة الامتحان المسربة\nأقوى توقعات الخريطة\nاختبارات إلكترونية لا نهائية",
             'cta_url' => 'https://wa.me/201029674176',
             'is_popular' => false,

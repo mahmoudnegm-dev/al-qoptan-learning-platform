@@ -4,28 +4,40 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Grade;
-use App\Models\HonorStudent;
 use App\Models\Package;
+use App\Models\Stage;
+use App\Support\Learning;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class GradeController extends Controller
 {
+    public function index(Request $request): View
+    {
+        $stageSlug = $request->query('stage');
+
+        return view('site.grades', [
+            'stages' => Stage::with(['grades' => fn ($q) => $q->withCount('units')])->orderBy('position')->get(),
+            'activeStage' => $stageSlug,
+        ]);
+    }
+
     public function show(Grade $grade): View
     {
-        $grade->load(['stage', 'units.lessons']);
+        $grade->load(['stage', 'subjects', 'units.lessons']);
 
-        $lessons = $grade->units->flatMap->lessons;
-        $completed = auth()->check()
-            ? auth()->user()->completedLessons()->pluck('lessons.id')
-            : collect();
+        $user = auth()->user();
+        $progress = Learning::forGrade($user, $grade);
+        $completed = Learning::completedIds($user);
 
         return view('site.grade', [
             'grade' => $grade,
-            'lessonCount' => $lessons->count(),
-            'readyCount' => $lessons->filter(fn ($l) => filled($l->video_url))->count(),
-            'packages' => Package::orderBy('position')->get(),
-            'honor' => HonorStudent::orderBy('position')->limit(3)->get(),
+            'lessonCount' => $progress['total'],
+            'readyCount' => $grade->units->flatMap->lessons->filter(fn ($l) => $l->hasVideo())->count(),
+            'packages' => Package::active()->orderBy('position')->get(),
+            'honor' => \App\Models\HonorStudent::orderBy('position')->limit(3)->get(),
             'completed' => $completed,
+            'progress' => $progress,
         ]);
     }
 }

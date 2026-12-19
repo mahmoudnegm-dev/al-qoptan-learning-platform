@@ -1,94 +1,106 @@
 @extends('layouts.admin')
 @section('title', 'الدروس')
+@section('heading', 'الدروس والموارد')
 
 @section('content')
-    <div class="admin-top">
-        <div>
-            <h1>الدروس</h1>
-            <p class="mb-0 muted" style="font-size:.82rem">ضيف لينك فيديو الشرح وبنك الأسئلة ونموذج الإجابة لكل درس.</p>
-        </div>
-    </div>
-
     <div class="panel">
-        <h2>اختر الصف</h2>
-        <div class="flex gap-2 wrap">
-            @foreach ($grades as $g)
-                <a class="btn btn--sm {{ $grade && $grade->id === $g->id ? 'btn--primary' : 'btn--ghost' }}"
-                   href="{{ route('admin.lessons.index', ['grade' => $g->slug]) }}">{{ $g->name }}</a>
-            @endforeach
+        <div class="panel__head">
+            <h2>اختر الصف</h2>
+            <div class="seg">
+                @foreach ($grades as $item)
+                    <a href="{{ route('admin.lessons.index', ['grade' => $item->slug]) }}" class="{{ $grade?->id === $item->id ? 'is-active' : '' }}">{{ $item->name }}</a>
+                @endforeach
+            </div>
         </div>
     </div>
 
-    @if (!$grade)
-        <div class="empty"><strong>مفيش صفوف</strong></div>
-    @else
+    @if ($grade)
         @foreach ($grade->units as $unit)
             <div class="panel">
-                <h2>{{ $unit->name }}</h2>
+                <div class="panel__head">
+                    <div class="flex items-center gap-3">
+                        <span class="unit-dot unit-dot--{{ $unit->color }}"></span>
+                        <h2>{{ $unit->name }}</h2>
+                    </div>
+                    <span class="chip">{{ $unit->lessons->count() }} دروس</span>
+                </div>
+                <div class="panel__body" style="display:grid;gap:12px">
+                    @foreach ($unit->lessons as $lesson)
+                        <details class="faq-item" style="padding:0">
+                            <summary style="padding:12px 14px">
+                                <span class="flex items-center gap-2">
+                                    <span class="lesson-row__index" style="width:26px;height:26px;font-size:.7rem">{{ $lesson->position }}</span>
+                                    <span>{{ $lesson->title }}</span>
+                                    @if (!$lesson->video_url)<span class="chip chip--rose" style="padding:1px 7px;font-size:.66rem">بدون فيديو</span>@endif
+                                    @if ($lesson->resources->count())<span class="chip" style="padding:1px 7px;font-size:.66rem">{{ $lesson->resources->count() }} موارد</span>@endif
+                                </span>
+                            </summary>
+                            <div class="faq-item__body">
+                                <form method="POST" action="{{ route('admin.lessons.update', $lesson) }}" data-loading>
+                                    @csrf @method('PUT')
+                                    <input type="hidden" name="unit_id" value="{{ $unit->id }}">
+                                    <div class="row row--2">
+                                        <div class="field"><label>عنوان الدرس</label><input class="input" name="title" value="{{ $lesson->title }}" required maxlength="160"></div>
+                                        <div class="field"><label>المدة (دقيقة)</label><input class="input" name="duration_minutes" type="number" min="0" max="600" value="{{ $lesson->duration_minutes }}"></div>
+                                    </div>
+                                    <div class="field"><label>الوصف</label><textarea class="input" name="description" maxlength="400" style="min-height:70px">{{ $lesson->description }}</textarea></div>
+                                    <div class="field"><label>أهداف الدرس (كل هدف في سطر)</label><textarea class="input" name="objectives" style="min-height:70px">{{ $lesson->objectives }}</textarea></div>
+                                    <div class="row row--2">
+                                        <div class="field"><label>لينك فيديو الشرح (يوتيوب)</label><input class="input" name="video_url" value="{{ $lesson->video_url }}" dir="ltr" placeholder="https://www.youtube.com/watch?v=..."></div>
+                                        <div class="field"><label>صورة الدرس</label><input class="input" name="image" value="{{ $lesson->image }}" dir="ltr" placeholder="img/lessons/01-location.jpg"></div>
+                                    </div>
+                                    <div class="row row--2">
+                                        <div class="field"><label>لينك بنك الأسئلة</label><input class="input" name="bank_url" value="{{ $lesson->bank_url }}" dir="ltr"></div>
+                                        <div class="field"><label>لينك نموذج الإجابة</label><input class="input" name="answer_url" value="{{ $lesson->answer_url }}" dir="ltr"></div>
+                                    </div>
+                                    <div class="flex gap-4 mb-3">
+                                        <label class="check"><input type="hidden" name="is_free" value="0"><input type="checkbox" name="is_free" value="1" @checked($lesson->is_free)> متاح لكل الطلبة</label>
+                                        <label class="check"><input type="hidden" name="is_published" value="0"><input type="checkbox" name="is_published" value="1" @checked($lesson->is_published)> منشور</label>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="btn btn--primary btn--sm" type="submit">حفظ الدرس</button>
+                                    </div>
+                                </form>
 
-                @foreach ($unit->lessons as $lesson)
-                    <details style="border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px">
-                        <summary style="cursor:pointer;font-weight:700;font-size:.9rem">
-                            {{ str_pad($lesson->position, 2, '0', STR_PAD_LEFT) }} — {{ $lesson->title }}
-                            @if (!$lesson->video_url)
-                                <span class="tag tag--off" style="margin-inline-start:8px">من غير فيديو</span>
-                            @endif
-                        </summary>
+                                <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+                                    <div class="label">موارد إضافية</div>
+                                    @foreach ($lesson->resources as $resource)
+                                        <div class="flex between items-center gap-2" style="padding:6px 0">
+                                            <span class="small">{{ $resource->title }} <span class="tiny muted ltr">({{ $resource->type }})</span></span>
+                                            <form method="POST" action="{{ route('admin.resources.destroy', $resource) }}">
+                                                @csrf @method('DELETE')
+                                                <button class="btn btn--danger btn--sm" type="submit">حذف</button>
+                                            </form>
+                                        </div>
+                                    @endforeach
+                                    <form method="POST" action="{{ route('admin.lessons.resources.store', $lesson) }}" class="flex gap-2 wrap-flex mt-2" data-loading>
+                                        @csrf
+                                        <input class="input" name="title" placeholder="اسم المورد" required style="flex:1;min-width:150px">
+                                        <select class="input" name="type" style="width:120px">
+                                            <option value="file">ملف</option><option value="pdf">PDF</option><option value="video">فيديو</option><option value="link">لينك</option>
+                                        </select>
+                                        <input class="input" name="url" placeholder="https://" required dir="ltr" style="flex:1;min-width:180px">
+                                        <button class="btn btn--ghost btn--sm" type="submit"><x-icon name="plus" /> إضافة</button>
+                                    </form>
+                                </div>
 
-                        <form method="POST" action="{{ route('admin.lessons.update', $lesson) }}" class="mt-2">
-                            @csrf @method('PUT')
-                            <input type="hidden" name="unit_id" value="{{ $unit->id }}">
-                            <div class="row">
-                                <div class="field" style="grid-column:span 8"><label for="l{{ $lesson->id }}-title">عنوان الدرس</label>
-                                    <input class="input" id="l{{ $lesson->id }}-title" name="title" value="{{ $lesson->title }}" required></div>
-                                <div class="field" style="grid-column:span 4"><label for="l{{ $lesson->id }}-image">صورة (مسار)</label>
-                                    <input class="input" id="l{{ $lesson->id }}-image" name="image" value="{{ $lesson->image }}"></div>
-                                <div class="field" style="grid-column:span 12"><label for="l{{ $lesson->id }}-desc">الوصف</label>
-                                    <textarea class="input" id="l{{ $lesson->id }}-desc" name="description" rows="2">{{ $lesson->description }}</textarea></div>
-                                <div class="field" style="grid-column:span 4"><label for="l{{ $lesson->id }}-video">لينك فيديو الشرح</label>
-                                    <input class="input" id="l{{ $lesson->id }}-video" name="video_url" value="{{ $lesson->video_url }}" placeholder="https://" dir="ltr"></div>
-                                <div class="field" style="grid-column:span 4"><label for="l{{ $lesson->id }}-bank">لينك بنك الأسئلة</label>
-                                    <input class="input" id="l{{ $lesson->id }}-bank" name="bank_url" value="{{ $lesson->bank_url }}" placeholder="https://" dir="ltr"></div>
-                                <div class="field" style="grid-column:span 4"><label for="l{{ $lesson->id }}-answer">لينك نموذج الإجابة</label>
-                                    <input class="input" id="l{{ $lesson->id }}-answer" name="answer_url" value="{{ $lesson->answer_url }}" placeholder="https://" dir="ltr"></div>
+                                <form method="POST" action="{{ route('admin.lessons.destroy', $lesson) }}" data-confirm="هتحذف الدرس؟" style="margin-top:12px">
+                                    @csrf @method('DELETE')
+                                    <button class="btn btn--danger btn--sm" type="submit"><x-icon name="trash" /> حذف الدرس</button>
+                                </form>
                             </div>
-                            <div class="flex gap-2 wrap items-center">
-                                <button class="btn btn--primary btn--sm" type="submit">حفظ الدرس</button>
-                            </div>
-                        </form>
-                        <form class="inline-form mt-2" method="POST" action="{{ route('admin.lessons.destroy', $lesson) }}" data-confirm="حذف الدرس؟">
-                            @csrf @method('DELETE')
-                            <button class="btn btn--danger btn--sm" type="submit">حذف الدرس</button>
-                        </form>
-                    </details>
-                @endforeach
+                        </details>
+                    @endforeach
 
-                @if ($unit->lessons->isEmpty())
-                    <div class="empty" style="margin-bottom:12px"><strong>الوحدة فاضية</strong>ضيف أول درس من الفورم تحت.</div>
-                @endif
-
-                <details style="border:1px dashed var(--line-strong);border-radius:12px;padding:10px 14px">
-                    <summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--cyan)">+ إضافة درس للوحدة</summary>
-                    <form method="POST" action="{{ route('admin.lessons.store') }}" class="mt-2">
+                    <form method="POST" action="{{ route('admin.lessons.store') }}" data-loading style="border-top:1px solid var(--line);padding-top:14px">
                         @csrf
                         <input type="hidden" name="unit_id" value="{{ $unit->id }}">
-                        <div class="row">
-                            <div class="field" style="grid-column:span 8"><label for="new{{ $unit->id }}-title">عنوان الدرس</label>
-                                <input class="input" id="new{{ $unit->id }}-title" name="title" required></div>
-                            <div class="field" style="grid-column:span 4"><label for="new{{ $unit->id }}-image">صورة (مسار)</label>
-                                <input class="input" id="new{{ $unit->id }}-image" name="image" placeholder="img/lessons/01-location.jpg"></div>
-                            <div class="field" style="grid-column:span 12"><label for="new{{ $unit->id }}-desc">الوصف</label>
-                                <textarea class="input" id="new{{ $unit->id }}-desc" name="description" rows="2"></textarea></div>
-                            <div class="field" style="grid-column:span 4"><label for="new{{ $unit->id }}-video">لينك فيديو الشرح</label>
-                                <input class="input" id="new{{ $unit->id }}-video" name="video_url" dir="ltr" placeholder="https://"></div>
-                            <div class="field" style="grid-column:span 4"><label for="new{{ $unit->id }}-bank">لينك بنك الأسئلة</label>
-                                <input class="input" id="new{{ $unit->id }}-bank" name="bank_url" dir="ltr" placeholder="https://"></div>
-                            <div class="field" style="grid-column:span 4"><label for="new{{ $unit->id }}-answer">لينك نموذج الإجابة</label>
-                                <input class="input" id="new{{ $unit->id }}-answer" name="answer_url" dir="ltr" placeholder="https://"></div>
+                        <div class="flex gap-2 wrap-flex">
+                            <input class="input" name="title" placeholder="عنوان درس جديد" required style="flex:1;min-width:200px">
+                            <button class="btn btn--primary btn--sm" type="submit"><x-icon name="plus" /> إضافة درس</button>
                         </div>
-                        <button class="btn btn--primary btn--sm" type="submit">إضافة الدرس</button>
                     </form>
-                </details>
+                </div>
             </div>
         @endforeach
     @endif

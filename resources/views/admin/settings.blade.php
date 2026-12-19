@@ -1,36 +1,29 @@
 @extends('layouts.admin')
 @section('title', 'إعدادات الموقع')
+@section('heading', 'إعدادات الموقع')
 
 @section('content')
-    <div class="admin-top">
-        <div>
-            <h1>إعدادات الموقع</h1>
-            <p class="mb-0 muted" style="font-size:.82rem">كل نص أو رقم ظاهر على الموقع بيتغير من هنا.</p>
-        </div>
-    </div>
-
-    <form method="POST" action="{{ route('admin.settings.update') }}">
+    <form method="POST" action="{{ route('admin.settings.update') }}" data-loading>
         @csrf @method('PUT')
-
-        @foreach ($groups as $groupTitle => $keys)
-            <div class="panel">
-                <h2>{{ $groupTitle }}</h2>
-                <div class="row">
-                    @foreach ($keys as $key)
-                        <div class="field" style="grid-column:span {{ str_contains($key, 'body') || str_contains($key, 'map_embed') || $key === 'hero_subtitle' ? 12 : 6 }}">
-                            <label for="s-{{ $key }}">{{ $labels[$key] ?? $key }}</label>
-                            @if (str_contains($key, 'body') || str_contains($key, 'map_embed') || $key === 'hero_subtitle')
-                                <textarea class="input" id="s-{{ $key }}" name="{{ $key }}" rows="3" dir="{{ str_contains($key, 'map_embed') ? 'ltr' : 'auto' }}">{{ $values[$key] ?? '' }}</textarea>
-                            @else
-                                <input class="input" id="s-{{ $key }}" name="{{ $key }}" value="{{ $values[$key] ?? '' }}"
-                                       dir="{{ in_array($key, ['phone', 'whatsapp', 'facebook', 'youtube']) ? 'ltr' : 'auto' }}">
-                            @endif
-                        </div>
-                    @endforeach
+        @foreach ($groups as $group => $keys)
+            <div class="panel mb-4">
+                <div class="panel__head"><h2>{{ $group }}</h2></div>
+                <div class="panel__body">
+                    <div class="row row--2">
+                        @foreach ($keys as $key)
+                            <div class="field" style="grid-column: span {{ in_array($key, ['about_body','hero_subtitle','map_embed','feature_1_body','feature_2_body','feature_3_body']) ? 12 : 6 }} / span {{ in_array($key, ['about_body','hero_subtitle','map_embed','feature_1_body','feature_2_body','feature_3_body']) ? 12 : 6 }}">
+                                <label for="s-{{ $key }}">{{ $labels[$key] ?? $key }}</label>
+                                @if (in_array($key, ['about_body','hero_subtitle','feature_1_body','feature_2_body','feature_3_body','map_embed']))
+                                    <textarea class="input" id="s-{{ $key }}" name="{{ $key }}" style="min-height:80px">{{ $values[$key] ?? '' }}</textarea>
+                                @else
+                                    <input class="input" id="s-{{ $key }}" name="{{ $key }}" value="{{ $values[$key] ?? '' }}">
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         @endforeach
-
-        <button class="btn btn--primary" type="submit">حفظ الإعدادات</button>
+        <button class="btn btn--primary btn--lg" type="submit">حفظ كل الإعدادات</button>
     </form>
 @endsection

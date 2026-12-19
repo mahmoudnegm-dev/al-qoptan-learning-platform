@@ -83,7 +83,7 @@ abstract class ResourceController extends Controller
             $name = $field['name'];
             $type = $field['type'] ?? 'text';
 
-            if ($type === 'checkbox') {
+            if ($type === 'checkbox' && $request->has($name)) {
                 $data[$name] = $request->boolean($name);
             }
 

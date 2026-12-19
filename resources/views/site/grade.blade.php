@@ -4,117 +4,96 @@
 @section('description', $grade->intro ?? '')
 
 @section('content')
-    <section class="page-hero">
-        <div class="wrap">
-            <nav class="breadcrumb" aria-label="مسار التنقل">
-                <a href="{{ route('home') }}">الرئيسية</a>
-                <span>/</span>
-                <span>{{ $grade->stage->name }}</span>
-                <span>/</span>
-                <span>{{ $grade->name }}</span>
+    <section class="page-hero" style="position:relative;overflow:hidden">
+        <img src="{{ $grade->coverUrl() }}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;z-index:-1">
+        <div class="wrap wrap--wide">
+            <nav class="breadcrumb">
+                <a href="{{ route('home') }}">الرئيسية</a><span class="sep">/</span>
+                <a href="{{ route('grades.index') }}">الصفوف</a><span class="sep">/</span>
+                <span>{{ $grade->stage->name }}</span><span class="sep">/</span>
+                <span aria-current="page">{{ $grade->name }}</span>
             </nav>
 
-            <div class="flex between items-center wrap gap-3">
+            <div class="flex between items-end wrap-flex gap-4">
                 <div>
-                    @if ($grade->badge)
-                        <span class="eyebrow">{{ $grade->badge }}</span>
-                    @endif
+                    @if ($grade->badge)<span class="eyebrow">{{ $grade->badge }}</span>@endif
                     <h1>أهلاً بك في رحلة <span class="accent">{{ $grade->name }}</span></h1>
                     <p style="max-width:56ch">{{ $grade->tagline }}</p>
+                    <div class="flex wrap-flex gap-2">
+                        <a class="btn btn--primary" href="#lessons">ابدأ المغامرة <x-icon name="arrow-left" /></a>
+                        <a class="btn btn--ghost" href="{{ route('courses.index', ['grade' => $grade->slug]) }}">مواد الصف</a>
+                    </div>
                 </div>
-                <a class="btn btn--primary" href="#lessons">
-                    <x-icon name="book" style="width:17px;height:17px" /> ابدأ المغامرة
-                </a>
+                <div class="chip chip--gold"><x-icon name="user" /> {{ $siteSettings['teacher_name'] ?? '' }}</div>
             </div>
 
-            <div class="grid grid--4 mt-4">
-                <div class="kpi">
-                    <div class="kpi__value">{{ $grade->units->count() }}</div>
-                    <div class="kpi__label">وحدات</div>
-                </div>
-                <div class="kpi">
-                    <div class="kpi__value">{{ $lessonCount }}</div>
-                    <div class="kpi__label">دروس</div>
-                </div>
-                <div class="kpi">
-                    <div class="kpi__value">{{ $readyCount }}</div>
-                    <div class="kpi__label">دروس متاحة الآن</div>
-                </div>
-                <div class="kpi">
-                    <div class="kpi__value">{{ $grade->stage->name }}</div>
-                    <div class="kpi__label">المرحلة</div>
-                </div>
+            <div class="grid grid--4 mt-5">
+                <div class="kpi"><div class="kpi__value">{{ $grade->units->count() }}</div><div class="kpi__label">وحدات</div></div>
+                <div class="kpi"><div class="kpi__value">{{ $lessonCount }}</div><div class="kpi__label">دروس</div></div>
+                <div class="kpi"><div class="kpi__value">{{ $readyCount }}</div><div class="kpi__label">دروس بفيديو</div></div>
+                @auth
+                    <div class="kpi"><div class="kpi__value">{{ $progress['percent'] }}%</div><div class="kpi__label">تقدمك</div></div>
+                @else
+                    <div class="kpi"><div class="kpi__value">{{ $grade->subjects->count() }}</div><div class="kpi__label">مواد</div></div>
+                @endauth
             </div>
         </div>
     </section>
 
-    {{-- ===================== LESSONS ===================== --}}
+    @if ($grade->subjects->isNotEmpty())
+        <section class="section--tight">
+            <div class="wrap wrap--wide">
+                <div class="grid grid--3" data-reveal-group>
+                    @foreach ($grade->subjects as $subject)
+                        <a class="subject-card subject-card--{{ $subject->color }}" href="{{ route('subjects.show', $subject) }}" data-reveal>
+                            <div class="subject-card__top">
+                                <div class="icon-box" style="margin:0"><x-icon :name="$subject->icon" /></div>
+                                <span class="chip">{{ $subject->lessonsCount() }} درس</span>
+                            </div>
+                            <h3 class="subject-card__title">{{ $subject->name }}</h3>
+                            <div class="subject-card__foot">
+                                <div class="subject-card__meta"><span><x-icon name="layers" /> {{ $subject->units()->count() }} وحدات</span></div>
+                                <x-icon name="arrow-left" style="width:16px;height:16px;color:var(--primary)" />
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     <section class="section" id="lessons">
-        <div class="wrap">
+        <div class="wrap wrap--wide">
             <div class="section-head">
                 <span class="eyebrow">خريطة التفوق</span>
-                <h2>الشرح الوافي لمنهج الدراسات</h2>
+                <h2>المنهج درس بدرس</h2>
                 <p>{{ $grade->intro }}</p>
             </div>
 
             @foreach ($grade->units as $unit)
-                <div class="unit-block">
-                    <div class="unit-head">
-                        <span class="unit-dot unit-dot--{{ $unit->color }}"></span>
-                        <h2>{{ $unit->name }}</h2>
+                <div class="panel mb-4">
+                    <div class="panel__head">
+                        <div class="flex items-center gap-3">
+                            <span class="unit-dot unit-dot--{{ $unit->color }}"></span>
+                            <h2>{{ $unit->name }}</h2>
+                        </div>
+                        <span class="chip">{{ $unit->lessons->count() }} دروس</span>
                     </div>
-
-                    <div class="grid">
+                    <div class="panel__body" style="display:grid;gap:10px">
                         @foreach ($unit->lessons as $lesson)
-                            <article class="lesson">
-                                @if ($lesson->image)
-                                    <img class="lesson__thumb" src="{{ asset($lesson->image) }}" alt="{{ $lesson->title }}" loading="lazy" width="300" height="200">
-                                @endif
+                            @php($done = in_array($lesson->id, $completed))
+                            <a class="lesson-row {{ $done ? 'is-done' : '' }}" href="{{ route('lessons.show', $lesson) }}">
+                                <span class="lesson-row__index">
+                                    @if ($done)<x-icon name="check" style="width:15px;height:15px" />@else{{ str_pad($lesson->position, 2, '0', STR_PAD_LEFT) }}@endif
+                                </span>
                                 <div>
-                                    <div class="flex between items-center gap-2">
-                                        <span class="lesson__index">{{ str_pad($lesson->position, 2, '0', STR_PAD_LEFT) }}</span>
-                                        @auth
-                                            @if ($completed->contains($lesson->id))
-                                                <span class="done-flag"><x-icon name="check-circle" style="width:14px;height:14px" /> تم</span>
-                                            @endif
-                                        @endauth
-                                    </div>
-                                    <h3 class="lesson__title">{{ $lesson->title }}</h3>
-                                    <p class="lesson__desc">{{ $lesson->description }}</p>
-
-                                    <div class="lesson__actions">
-                                        @if ($lesson->video_url)
-                                            <a class="btn btn--primary btn--sm" href="{{ $lesson->video_url }}" target="_blank" rel="noopener"><x-icon name="video" style="width:15px;height:15px" /> فيديو الشرح</a>
-                                        @else
-                                            <span class="btn btn--ghost btn--sm is-off" title="لسه متضافش">فيديو الشرح</span>
-                                        @endif
-
-                                        @if ($lesson->bank_url)
-                                            <a class="btn btn--ghost btn--sm" href="{{ $lesson->bank_url }}" target="_blank" rel="noopener"><x-icon name="book" style="width:15px;height:15px" /> بنك الأسئلة</a>
-                                        @else
-                                            <span class="btn btn--ghost btn--sm is-off" title="لسه متضافش">بنك الأسئلة</span>
-                                        @endif
-
-                                        @if ($lesson->answer_url)
-                                            <a class="btn btn--ghost btn--sm" href="{{ $lesson->answer_url }}" target="_blank" rel="noopener"><x-icon name="download" style="width:15px;height:15px" /> نموذج الإجابة</a>
-                                        @else
-                                            <span class="btn btn--ghost btn--sm is-off" title="لسه متضافش">نموذج الإجابة</span>
-                                        @endif
-
-                                        @auth
-                                            @unless (auth()->user()->isAdmin())
-                                                <form method="POST" action="{{ route('student.lesson.toggle', $lesson) }}" class="inline-form">
-                                                    @csrf
-                                                    <button class="btn btn--ghost btn--sm" type="submit">
-                                                        <x-icon name="check" style="width:15px;height:15px" />
-                                                        {{ $completed->contains($lesson->id) ? 'إلغاء الإتمام' : 'علّمه كمكتمل' }}
-                                                    </button>
-                                                </form>
-                                            @endunless
-                                        @endauth
+                                    <p class="lesson-row__title">{{ $lesson->title }}</p>
+                                    <div class="lesson-row__meta">
+                                        <span>{{ \Illuminate\Support\Str::limit($lesson->description, 70) }}</span>
                                     </div>
                                 </div>
-                            </article>
+                                <span class="lesson-row__go"><x-icon name="chevron-left" /></span>
+                            </a>
                         @endforeach
                     </div>
                 </div>
@@ -122,6 +101,7 @@
 
             @if ($grade->units->isEmpty())
                 <div class="empty">
+                    <div class="empty__icon"><x-icon name="layers" /></div>
                     <strong>الوحدات لسه متضافتش</strong>
                     المستر لسه مضافش وحدات {{ $grade->name }} على المنصة.
                 </div>
@@ -129,33 +109,28 @@
         </div>
     </section>
 
-    {{-- ===================== PACKAGES ===================== --}}
     @if ($packages->isNotEmpty())
-        <section class="section" id="packages">
-            <div class="wrap">
-                <div class="section-head">
-                    <span class="eyebrow">عضوية نخبة القبطان</span>
-                    <h2>الباكدجات المتاحة</h2>
+        <section class="section section--alt" id="packages">
+            <div class="wrap wrap--wide">
+                <div class="section-head section-head--center">
+                    <span class="eyebrow eyebrow--gold">الباقات</span>
+                    <h2>اختار باقتك وابدأ</h2>
                 </div>
-                <div class="grid grid--2">
+                <div class="grid grid--2" style="max-width:860px;margin-inline:auto">
                     @foreach ($packages as $package)
-                        <div class="pack {{ $package->is_popular ? 'pack--popular' : '' }}">
-                            @if ($package->badge)
-                                <span class="pack__badge">{{ $package->badge }}</span>
-                            @endif
+                        <div class="package-card {{ $package->is_popular ? 'package-card--popular' : '' }}">
+                            @if ($package->badge)<span class="package-card__flag">{{ $package->badge }}</span>@endif
                             <h3>{{ $package->title }}</h3>
-                            <div class="pack__price">
-                                <span class="pack__amount">{{ number_format($package->price) }}</span>
-                                <span class="pack__cur">{{ $package->currency }}</span>
+                            <div class="package-card__price">
+                                <span class="package-card__amount">{{ number_format($package->price) }}</span>
+                                <span class="package-card__cur">{{ $package->currency }}</span>
                             </div>
-                            <ul class="pack__features">
+                            <ul class="package-card__feats">
                                 @foreach ($package->featureList() as $feature)
-                                    <li><x-icon name="check" /> <span>{{ $feature }}</span></li>
+                                    <li><x-icon name="check-circle" /> <span>{{ $feature }}</span></li>
                                 @endforeach
                             </ul>
-                            <a class="btn {{ $package->is_popular ? 'btn--gold' : 'btn--primary' }}"
-                               href="{{ $package->cta_url ?: \App\Support\Site::whatsapp('عايز أشترك في '.$package->title) }}"
-                               target="_blank" rel="noopener">اشترك الآن في الرحلة</a>
+                            <a class="btn {{ $package->is_popular ? 'btn--gold' : 'btn--ghost' }}" href="{{ route('packages.show', $package) }}">تفاصيل الباقة</a>
                         </div>
                     @endforeach
                 </div>
@@ -163,25 +138,19 @@
         </section>
     @endif
 
-    {{-- ===================== HONOR ===================== --}}
     @if ($honor->isNotEmpty())
-        <section class="section">
-            <div class="wrap">
-                <div class="section-head">
-                    <span class="eyebrow">لوحة الشرف</span>
-                    <h2>قادة المستقبل</h2>
-                </div>
-                <div class="honor">
+        <section class="section--tight">
+            <div class="wrap wrap--wide">
+                <div class="unit-head"><span class="unit-dot unit-dot--gold"></span><h2 style="font-size:1.05rem;margin:0">لوحة الشرف</h2></div>
+                <div class="grid grid--3">
                     @foreach ($honor as $student)
                         <div class="honor-card {{ $loop->first ? 'honor-card--first' : '' }}">
-                            <div class="avatar-initials">{{ $student->initials() }}</div>
+                            <div class="avatar">{{ $student->initials() }}</div>
                             <div>
                                 <div class="honor-card__name">{{ $student->name }}</div>
                                 <div class="honor-card__meta">{{ $student->score }}</div>
                             </div>
-                            @if ($student->rank)
-                                <span class="honor-card__rank">{{ $student->rank }}</span>
-                            @endif
+                            @if ($student->rank)<span class="honor-card__rank">{{ $student->rank }}</span>@endif
                         </div>
                     @endforeach
                 </div>
@@ -190,12 +159,12 @@
     @endif
 
     <section class="section--tight">
-        <div class="wrap">
+        <div class="wrap wrap--wide">
             <div class="card center">
                 <h3>محتاج مساعدة في {{ $grade->name }}؟</h3>
                 <p>كلم المستر على الواتساب وهيرد عليك بنفسه.</p>
                 <a class="btn btn--wa" href="{{ \App\Support\Site::whatsapp('السلام عليكم يا مستر، محتاج مساعدة في '.$grade->name) }}" target="_blank" rel="noopener">
-                    <x-icon name="whatsapp" style="width:18px;height:18px" /> تواصل واتساب
+                    <x-icon name="whatsapp" /> تواصل واتساب
                 </a>
             </div>
         </div>
