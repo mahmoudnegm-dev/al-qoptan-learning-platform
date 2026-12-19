@@ -58,7 +58,7 @@
 | --- | --- |
 | Backend | PHP 8.3+ / **Laravel 13** |
 | Frontend | Blade + CSS مكتوب يدوي (بدون framework) + JS صغير |
-| الحركة | GSAP + ScrollTrigger + Lenis + Three.js (كلهم محفوظين محلياً في `public/vendor`) |
+| الحركة | GSAP + ScrollTrigger + Lenis + Three.js (كلهم محفوظين محلياً في `public/assets/lib`) |
 | Database | SQLite في الإنتاج (مشترك) / SQLite أو MySQL للتطوير |
 | Auth | جلسات Laravel + bcrypt |
 | Tests | PHPUnit — **49 تست / 205 assertion** |
