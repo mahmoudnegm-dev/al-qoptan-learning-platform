@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ \App\Support\Site::assetVersion('css/app.css') }}">
     @stack('head')
 </head>
 <body class="@yield('body_class')">
@@ -198,11 +198,11 @@
     </div>
 </footer>
 
-<script src="{{ asset('vendor/gsap.min.js') }}" defer></script>
-<script src="{{ asset('vendor/ScrollTrigger.min.js') }}" defer></script>
-<script src="{{ asset('vendor/lenis.min.js') }}" defer></script>
-<script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
-<script src="{{ asset('js/motion.js') }}?v={{ filemtime(public_path('js/motion.js')) }}" defer type="module"></script>
+<script src="{{ asset('assets/lib/gsap.min.js') }}" defer></script>
+<script src="{{ asset('assets/lib/ScrollTrigger.min.js') }}" defer></script>
+<script src="{{ asset('assets/lib/lenis.min.js') }}" defer></script>
+<script src="{{ asset('js/app.js') }}?v={{ \App\Support\Site::assetVersion('js/app.js') }}" defer></script>
+<script src="{{ asset('js/motion.js') }}?v={{ \App\Support\Site::assetVersion('js/motion.js') }}" defer type="module"></script>
 @stack('scripts')
 </body>
 </html>

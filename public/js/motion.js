@@ -150,7 +150,7 @@ if (gsap && ScrollTrigger && !reduce) {
 const stage = document.getElementById('globe-canvas');
 if (stage) {
   const start = () => {
-    import('/vendor/three.module.min.js')
+    import('/assets/lib/three.module.min.js')
       .then((THREE) => {
         let renderer;
         const canvasEl = document.createElement('canvas');

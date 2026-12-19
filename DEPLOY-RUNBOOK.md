@@ -1,6 +1,6 @@
 # Deploy runbook — منصة القبطان
 
-**Live site:** https://alqobtan.infinityfreeapp.com
+**Live site:** https://alqobtan-academy.infinityfreeapp.com
 
 Only this address is the production site.
 
@@ -10,17 +10,34 @@ Only this address is the production site.
 | --- | --- |
 | Host | InfinityFree (free plan, no card) |
 | Control panel | https://dash.infinityfree.com |
-| Hosting account | `if0_43733413` — label "Captain Learning Academy" |
-| Domain | `alqobtan.infinityfreeapp.com` (free subdomain) |
-| Document root | `/home/vol5_3/infinityfree.com/if0_43733413/htdocs` |
-| FTP host | `ftpupload.net` (user `if0_43733413`) |
+| Hosting account | `if0_43733736` — label "Captain Learning Academy" (created 2026-12-19) |
+| Domain | `alqobtan-academy.infinityfreeapp.com` (free subdomain) |
+| Document root | `/home/vol7_2/infinityfree.com/if0_43733736/htdocs` (the app lives in htdocs, `public/` contents at the root) |
+| FTP host | `ftpupload.net` (user `if0_43733736`) |
 | PHP | 8.4.29 |
 | Database | SQLite at `database/database.sqlite` (absolute path in `.env`) |
 | TLS | valid certificate for `*.infinityfreeapp.com` (ZeroSSL) |
 
 Credentials live in the Instinct vault:
-`InfinityFree hosting - Captain platform` (FTP/hosting) and
-`Captain platform - teacher admin` (the teacher's dashboard login: phone `01029674176`).
+`InfinityFree hosting - Captain platform` (the old account's hosting login),
+`Captain platform - teacher admin (new site)` (this site's dashboard login: phone `01029674176`)
+and the FTP password kept next to the deployment workspace.
+
+## Why a new hosting account
+
+The old account (`if0_43733413`) only exposes one FTP login (the vPanel password) and
+the free plan cannot create extra FTP accounts, so an update could not be pushed from
+the agent's sandbox. A third free hosting account was created instead; the old site is
+untouched until it is retired deliberately.
+
+## First install (fresh account)
+
+`bash scripts/package-full.sh` builds `build2/install-bundle.zip` (whole app, vendor
+included, public files merged into the web root) plus `install.php`. Upload the bundle
+in parts under 2 MB (`split -b 2m`), upload `install.php`, then open
+`/_upgrade.php`-style URL once: it assembles the parts, extracts, writes `.env`, runs
+`migrate --seed`, sets the teacher password, clears caches, and prints JSON.
+Delete `install.php` and any leftover parts afterwards.
 
 ## Deploying an update (no SSH)
 

@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class QuizAttempt extends Model
+{
+    protected $fillable = ['quiz_id', 'user_id', 'started_at', 'finished_at', 'score', 'max_score', 'answers'];
+
+    protected $casts = ['answers' => 'array', 'started_at' => 'datetime', 'finished_at' => 'datetime'];
+
+    public function quiz()
+    {
+        return $this->belongsTo(Quiz::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function percent(): int
+    {
+        return $this->max_score > 0 ? (int) round($this->score / $this->max_score * 100) : 0;
+    }
+}

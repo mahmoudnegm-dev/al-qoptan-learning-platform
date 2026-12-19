@@ -6,6 +6,21 @@ use App\Models\Setting;
 
 class Site
 {
+    /**
+     * Cache-busting version for a public asset. Works both when the web root is
+     * public/ and when the host serves public/ contents from the root itself.
+     */
+    public static function assetVersion(string $path): string
+    {
+        foreach ([public_path($path), base_path($path)] as $candidate) {
+            if (is_file($candidate)) {
+                return (string) filemtime($candidate);
+            }
+        }
+
+        return '1';
+    }
+
     public static function get(string $key, $default = null)
     {
         return Setting::get($key, $default);
