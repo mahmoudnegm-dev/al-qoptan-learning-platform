@@ -1840,3 +1840,65 @@ table.table { width: 100%; border-collapse: collapse; font-size: .85rem; min-wid
   .js [data-reveal] { opacity: 1; transform: none; }
   .float-card { animation: none; }
 }
+
+/* ==========================================================================
+   Motion layer v2 — animated underlines, page enter, deeper hover
+   ========================================================================== */
+
+/* animated underline on nav items */
+.nav-desktop > a::before {
+  content: "";
+  position: absolute;
+  inset-inline: 13px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  transform: scaleX(0);
+  transform-origin: inline-end;
+  transition: transform .38s var(--ease);
+}
+.nav-desktop > a:hover::before,
+.nav-desktop > a.is-active::before { transform: scaleX(1); }
+
+/* animated underline on text links */
+.link-arrow { position: relative; padding-bottom: 2px; }
+.link-arrow::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: .6;
+  transform: scaleX(0);
+  transform-origin: inline-end;
+  transition: transform .32s var(--ease);
+}
+.link-arrow:hover::after { transform: scaleX(1); }
+
+/* page enter: content lifts in once, cheap (opacity + transform only) */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+main { animation: pageIn .5s var(--ease) both; }
+
+/* deeper card hover: media zoom + arrow nudge + border glow */
+.grade-card:hover .grade-card__arrow { transform: rotate(-45deg) scale(1.08); }
+.subject-card:hover .subject-card__foot > svg { transform: translateX(-4px); }
+.subject-card__foot > svg { transition: transform .3s var(--ease); }
+.video-card:hover .video-body h3 { color: var(--primary); }
+.video-body h3 { transition: color .3s var(--ease); }
+.package-card:hover .package-card__amount { color: var(--gold); }
+.package-card__amount { transition: color .3s var(--ease); }
+.lesson-row:hover .lesson-row__title { color: var(--primary); }
+.lesson-row__title { transition: color .25s var(--ease); }
+
+/* image-first reveal target */
+.reveal-media { clip-path: inset(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+  .nav-desktop > a::before, .link-arrow::after { transition: none; }
+}

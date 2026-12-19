@@ -102,7 +102,7 @@ if (gsap && ScrollTrigger && !reduce) {
       autoAlpha: 0,
       duration: 0.75,
       ease: 'power2.out',
-      stagger: 0.07,
+      stagger: 0.09,
       scrollTrigger: {
         trigger: parent,
         start: 'top 88%',
@@ -111,15 +111,29 @@ if (gsap && ScrollTrigger && !reduce) {
     });
   });
 
-  /* ---------- counters already handled in app.js; animate stat cards ---------- */
-  gsap.from('.stat', {
-    y: 18,
-    autoAlpha: 0,
-    duration: 0.6,
-    stagger: 0.08,
-    ease: 'power2.out',
-    scrollTrigger: { trigger: '.stats', start: 'top 90%', once: true }
+  /* ---------- image-first reveal for the card grids ---------- */
+  document.querySelectorAll('.grade-card, .video-card').forEach((card) => {
+    const media = card.querySelector('.grade-card__img, .video-poster');
+    if (!media) return;
+    const st = { trigger: card, start: 'top 88%', once: true };
+    gsap.from(media, { clipPath: 'inset(0 0 100% 0)', duration: 0.95, ease: 'power3.out', scrollTrigger: st });
+    const body = card.querySelector('.grade-card__body');
+    if (body) {
+      gsap.from(body.children, { y: 16, autoAlpha: 0, duration: 0.5, stagger: 0.06, delay: 0.28, scrollTrigger: st });
+    }
   });
+
+  /* ---------- counters already handled in app.js; animate stat cards ---------- */
+  if (document.querySelector('.stats')) {
+    gsap.from('.stat', {
+      y: 18,
+      autoAlpha: 0,
+      duration: 0.6,
+      stagger: 0.08,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: '.stats', start: 'top 90%', once: true }
+    });
+  }
 
   /* ---------- subtle image parallax ---------- */
   document.querySelectorAll('[data-parallax]').forEach((el) => {
